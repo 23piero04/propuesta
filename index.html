@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Especial</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #d6336c;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #2b2d42;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    #sticker {
+      display: none;
+      width: 150px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      animation: bounceIn 1.2s ease forwards, glow 2s infinite alternate;
+    }
+
+    /* Animaciones */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3) translateY(200px); opacity: 0; }
+      50% { transform: scale(1.1) translateY(-20px); opacity: 1; }
+      70% { transform: scale(0.9) translateY(10px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 5px #ff4d6d); }
+      to { filter: drop-shadow(0 0 15px #ff4d6d); }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Corazones */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">Oe tu especial, quieres ser mi pareja o klk manita ?</h1>
+  <div class="buttons">
+    <button id="yesBtn">Sí</button>
+    <button id="noBtn">No</button>
+  </div>
+  <p id="message"></p>
+  <img id="sticker" src="sticker.png" alt="Sticker lindo">
+
+  <script>
+    let noClicks = 0;
+    const question = document.getElementById("question");
+    const message = document.getElementById("message");
+    const sticker = document.getElementById("sticker");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    const frasesNo = [
+      "¿Segura? 🤔",
+      "¿Segurísima? 😳",
+      "¿Segurisísima? 😅",
+      "Piénsalo bien 👀",
+      "No seas malita 😢",
+      "Me vas a romper el cora 💔",
+      "Última oportunidad eh 🤨"
+    ];
+
+    noBtn.addEventListener("click", () => {
+      if (noClicks < frasesNo.length) {
+        question.textContent = frasesNo[noClicks];
+      } else {
+        question.textContent = "Ya no puedes decir que no 😎";
+      }
+      noClicks++;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      const texto = "¡Sabía que dirías que sí, no me vayas a denunciar 😅 I love you 😍 💞";
+      message.textContent = "";
+      let i = 0;
+
+      function escribir() {
+        if (i < texto.length) {
+          message.textContent += texto.charAt(i);
+          i++;
+          setTimeout(escribir, 50);
+        } else {
+          // Cuando termine de escribir, que tiemble
+          message.style.animation = "shake 0.5s ease";
+          setTimeout(() => {
+            message.style.animation = "";
+          }, 500);
+        }
+      }
+
+      escribir();
+      sticker.style.display = "block";
+    });
+
+    // Generador de corazones cayendo
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(crearCorazon, 500);
+  </script>
+</body>
+</html>
